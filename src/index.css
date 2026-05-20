@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-parchment-100 text-ink-800 font-sans min-h-screen; }
+  h1,h2,h3,h4 { @apply font-serif; }
+  ::selection { @apply bg-sienna-200 text-sienna-900; }
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { @apply bg-parchment-200; }
+  ::-webkit-scrollbar-thumb { @apply bg-parchment-400 rounded-full; }
+}
+
+@layer components {
+  .book-card {
+    @apply relative bg-parchment-50 rounded-sm overflow-hidden transition-all duration-300 cursor-pointer;
+    box-shadow: 2px 4px 12px rgba(44,33,20,0.10),0 1px 3px rgba(44,33,20,0.06);
+  }
+  .book-card:hover {
+    box-shadow: 4px 12px 28px rgba(44,33,20,0.18),0 2px 8px rgba(44,33,20,0.10);
+    transform: translateY(-3px);
+  }
+  .book-card::after {
+    content:'';
+    @apply absolute left-0 top-0 bottom-0 w-0.5;
+    background: linear-gradient(to bottom,#e0d0b4,#c9b08a,#e0d0b4);
+    opacity:0.6;
+  }
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-parchment-50 border border-parchment-300 rounded-sm
+           text-ink-800 font-sans text-sm placeholder:text-ink-400
+           focus:outline-none focus:border-sienna-400 focus:ring-1 focus:ring-sienna-400
+           transition-colors duration-200;
+  }
+  .input-label { @apply block text-xs font-sans font-medium text-ink-500 uppercase tracking-wider mb-1.5; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5
+           bg-ink-800 text-parchment-100 font-sans font-medium text-sm rounded-sm
+           transition-all duration-200 hover:bg-ink-700 active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5
+           bg-transparent border border-ink-300 text-ink-700 font-sans font-medium text-sm rounded-sm
+           transition-all duration-200 hover:border-ink-500 hover:bg-parchment-200 active:scale-95;
+  }
+  .btn-sienna {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5
+           bg-sienna-500 text-white font-sans font-medium text-sm rounded-sm
+           transition-all duration-200 hover:bg-sienna-600 active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2
+           text-ink-600 font-sans text-sm rounded-sm transition-all duration-200
+           hover:bg-parchment-200 hover:text-ink-800 active:scale-95;
+  }
+  .badge { @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-sans font-medium rounded-sm; }
+  .badge-sale { @apply badge bg-sage-100 text-sage-700; }
+  .badge-rent { @apply badge bg-parchment-200 text-ink-600; }
+  .badge-download { @apply badge bg-sienna-100 text-sienna-700; }
+  .skeleton { @apply animate-pulse bg-parchment-200 rounded-sm; }
+  .chat-bubble-patron { @apply bg-ink-800 text-parchment-100 rounded-sm rounded-br-none px-4 py-2.5 max-w-xs; }
+  .chat-bubble-keeper { @apply bg-parchment-50 border border-parchment-300 text-ink-800 rounded-sm rounded-bl-none px-4 py-2.5 max-w-xs; }
+}
+
+.page-enter { animation: pageIn 0.35s ease-out; }
+@keyframes pageIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:0.5} }
